@@ -4,6 +4,9 @@ What changed in each version of pi-durable-bot (Pots). To upgrade, run `npm inst
 
 ## Unreleased
 
+### Added
+- **Model providers from pi extensions, for Pots alone.** `"extensions"` in `~/.pots/settings.json` lists pi extensions, as paths relative to `~/.pots` or package sources, whose model providers every bot can use, such as pi-claude-code's `claude-code` for a Claude subscription through the Claude Code CLI. The extensions pi itself has installed are never loaded. See "Providers from pi extensions" in the README.
+
 ### Fixed
 - **A mention written with an extra @ still mentions the person.** On Slack, Discord, Telegram and Teams, an address written as `<@slack:@U0123>` instead of `<slack:@U0123>` now becomes the mention, and on Slack, Discord and Telegram a place address written so becomes the link to the place, as before only the exact form did. A bot had written its mentions with an extra @, so they went out as raw text and the person was not woken.
 
